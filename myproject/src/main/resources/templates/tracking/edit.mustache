@@ -1,0 +1,81 @@
+{{>layouts/header}}
+{{#tracking}}
+<form class = "container" action="/tracking/update" method="post">
+    <input type = "hidden" value="{{id}}" name="id"></input>
+    <!-- 코스명 -->
+    <div class="mb-3">
+        <label class="form-label">코스명</label>
+        <label>
+            <input type="text" class="form-control" name="courseName">
+        </label>
+    </div>
+
+    <!-- 성별 (체크박스) -->
+    <div class="mb-3">
+        <label class="form-label">성별</label><br>
+        <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="sex" id="male" value="남성">
+            <label class="form-check-label" for="male">남성</label>
+        </div>
+        <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="sex" id="female" value="여성">
+            <label class="form-check-label" for="female">여성</label>
+        </div>
+    </div>
+
+    <!-- 나이 (드롭다운) -->
+    <div class="mb-3">
+        <label class="form-label">나이</label>
+        <label>
+            <select class="form-select" name="age">
+                {{#ages}}
+                    <option value="{{.}}">{{.}}</option>
+                {{/ages}}
+            </select>
+        </label>
+    </div>
+
+    <!-- 체감난이도 (슬라이더) -->
+    <div class="mb-3">
+        <label class="form-label">체감난이도</label>
+        <label for="difficultySlider"></label><input type="range" class="form-range" min="1" max="5" name="difficultyLevel" id="difficultySlider" oninput="updateDifficultyLabel(this.value)">
+        <p>선택: <span id="difficultyLabel">보통</span></p>
+        <!-- 실제 값을 숨겨서 넘기기 -->
+        <input type="hidden" name="difficulty" id="difficultyHidden">
+    </div>
+
+    <!-- 소요시간 (datetime-local) -->
+    <div class="mb-3">
+        <label class="form-label">소요시간</label>
+        <label>
+            <input type="time" class="form-control" name="requiredTime" step="60">
+        </label>
+    </div>
+
+    <button type = "submit" class = "btn btn-primary">제출</button>
+    <a href = "/tracking">목록</a>
+</form>
+
+<script>
+    const difficultyMap = {
+        1: "아주쉬움",
+        2: "쉬움",
+        3: "보통",
+        4: "어려움",
+        5: "아주어려움"
+    };
+
+    function updateDifficultyLabel(value) {
+        const label = difficultyMap[value];
+        document.getElementById('difficultyLabel').innerText = label;
+        document.getElementById('difficultyHidden').value = label;
+    }
+
+    // 초기화
+    document.addEventListener('DOMContentLoaded', function () {
+        updateDifficultyLabel(3); // 기본값 "보통"
+    });
+</script>
+
+{{/tracking}}
+{{>layouts/footer}}

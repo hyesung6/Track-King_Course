@@ -1,0 +1,29 @@
+{{>layouts/header}}
+{{#tracking}}
+<div class="container">
+    <h2>등산로 위치</h2>
+    <iframe
+            src="https://map.naver.com/p/search/{{courseName}}"
+            width=800
+            height="600"
+            frameborder="0"
+            style="display: block; margin: 0 auto 0 0;"
+            allowfullscreen>
+    </iframe>
+</div>
+
+<div class="card" style="width: 18rem;">
+    <div class="card-body">
+        <h5 class="card-title" hidden="true">{{id}}</h5>
+        <p class="card-text">코스명: {{courseName}}</p>
+        <p class="card-text">나이: {{age}}</p>
+        <p class="card-text">성별: {{sex}}</p>
+        <p class="card-text">체감난이도: {{difficulty}}</p>
+        <p class="card-text">소요시간: {{requiredTime}}</p>
+        <a href="/tracking" class="btn btn-primary">목록</a>
+        <a href="/tracking/{{id}}/edit" class="btn btn-warning">수정</a>
+        <a href="/tracking/{{id}}/delete" class="btn btn-danger">삭제</a>
+    </div>
+</div>
+{{/tracking}}
+{{>layouts/footer}}

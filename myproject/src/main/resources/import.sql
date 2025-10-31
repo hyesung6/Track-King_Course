@@ -1,0 +1,1 @@
+insert into info(courseName, sex, age, difficulty, requiredTime) values('관악산1코스', '남성', 32, '어려움', '03:30');

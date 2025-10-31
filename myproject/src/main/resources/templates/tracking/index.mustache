@@ -1,0 +1,31 @@
+{{>layouts/header}}
+
+<table class="table">
+    <thead>
+    <tr>
+        <th scope="col">#</th>
+        <th scope="col">ID</th>
+        <th scope="col">Age</th>
+        <th scope="col">Sex</th>
+        <th scope="col">CourseName</th>
+        <th scope="col">Difficulty</th>
+        <th scope="col">Required_time</th>
+    </tr>
+    </thead>
+    <tbody>
+    {{#trackingList}}
+        <tr>
+            <th scope="row"></th>
+            <td>{{id}}</td>
+            <td>{{age}}</td>
+            <td>{{sex}}</td>
+            <td><a href = "/tracking/{{id}}">{{courseName}}</a></td>
+            <td>{{difficulty}}</td>
+            <td>{{requiredTime}}</td>
+        </tr>
+    {{/trackingList}}
+
+    </tbody>
+</table>
+<a href = "/tracking/new">글쓰기</a>
+{{>layouts/footer}}
